@@ -1,0 +1,21 @@
+services:
+  contract-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cc-contract-negotiation-platform:1.0.0
+    container_name: cc-contract-platform
+    ports:
+      - "8000:8000"
+    environment:
+      # SQLite 事实库落在挂载卷，容器重建后合同与协商事实不丢
+      PLATFORM_DB: /app/data/platform.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=5); sys.exit(0 if r.status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 25s
+      retries: 6

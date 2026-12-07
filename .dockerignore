@@ -1,0 +1,14 @@
+# 构建上下文忽略（Docker 构建用）
+**/node_modules/
+frontend/dist/
+backend/.venv/
+**/__pycache__/
+*.pyc
+data/*.db
+data/*.db-wal
+data/*.db-shm
+.git/
+.gitignore
+*.log
+/tmp/
+.claude/
